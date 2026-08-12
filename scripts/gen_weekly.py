@@ -19,9 +19,9 @@ import re
 import sys
 import datetime
 
-# 仓库根 = 脚本目录的上级（脚本可从仓库任意位置运行）
+# 仓库根 = 脚本目录的上级（git 仓库根即内容根：README/index.html/issues 都在这里）
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEWS_DIR = os.path.join(BASE, "newsletter")
+NEWS_DIR = BASE  # 周刊内容直接位于仓库根
 ISSUES_DIR = os.path.join(NEWS_DIR, "issues")
 LOOKBACK_DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 
