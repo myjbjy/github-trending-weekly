@@ -42,7 +42,10 @@ def http_get(url, timeout=25):
 
 def fetch_hn(limit=15):
     """Top HN stories, keep AI/tech-relevant ones."""
-    items = json.loads(http_get("https://hacker-news.firebaseio.com/v0/topstories.json"))
+    try:
+        items = json.loads(http_get("https://hacker-news.firebaseio.com/v0/topstories.json"))
+    except Exception:
+        return []
     out = []
     for sid in items[:60]:
         try:
