@@ -3,3 +3,4 @@ latest.json
 raw.json
 __pycache__/
 .env
+ai_daily/
