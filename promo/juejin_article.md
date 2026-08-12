@@ -89,8 +89,8 @@ hermes cron edit <job_id> --model deepseek-v4-flash --provider deepseek
 GitHub Pages 免费托管静态站，推送即更新：
 
 ```bash
-# deploy_weekly.sh
-cd newsletter
+# scripts/deploy_weekly.sh（全文就这几行）
+cd "$(dirname "$0")/.."
 git add -A
 git commit -m "📬 周刊自动更新 $(date +%F)"
 git push origin main
